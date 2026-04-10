@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egypt Tourism Guide</title>
+
+<style>
+body{
+font-family: Arial;
+margin:0;
+background:#f5f5f5;
+button{
+background:#0b7285;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#095c6b;
+}
+}
+
+nav{
+  background:#0b7285;
+  padding:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  padding:8px 14px;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  background:white;
+  color:#0b7285;
+}
+
+header{
+text-align:center;
+padding:40px;
+}
+.container{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:20px;
+padding:20px;
+}
+.card{
+background:white;
+padding:15px;
+margin:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform: scale(1.05);
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card{
+  transition:0.3s;
+}
+
+.card:hover{
+  transform: scale(1.05);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 900px){
+  .container{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px){
+  .container{
+    grid-template-columns: 1fr;
+  }
+
+  nav a{
+    display:block;
+    margin:10px 0;
+    text-align:center;
+  }
+
+  input{
+    width:90% !important;
+  }
+}
+footer{
+  background:#0b7285;
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Places</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<header>
+    <h1>Egypt Tourism Guide</h1>
+<p>Discover the best places in Egypt</p>
+</header>
+
+<div style="text-align:center; margin:20px;">
+    <input type="text" id="search" placeholder="Search for a place..." onkeyup="searchPlaces()" style="padding:10px; width:60%; border-radius:5px; border:1px solid #ccc;">
+    </div>
+
+    <div style="text-align:center; margin:20px;">
+        <button onclick="filterPlaces('all')">All</button>
+        <button onclick="filterPlaces('historical')">Historical</button>
+        <button onclick="filterPlaces('beach')">Beaches</button>
+        <button onclick="filterPlaces('city')">Cities</button>
+        <button onclick="filterPlaces('nature')">Nature</button>
+        </div>
+
+        <div class="container">
+
+   <div class="card historical">
+    <img src="images/pyramids.jpg">
+    <h2>Pyramids of Giza</h2>
+    <p>One of the seven wonders of the world.</p>
+    <a href="pyramids.html"><button>Read More</button></a>
+    </div>
+    
+    <div class="card historical">
+        <img src="images/luxor.jpg">
+        <h2>Luxor</h2>
+        <p>The world's greatest open-air museum.</p>
+        <a href="luxor.html"><button>Read More</button></a>
+        </div>
+    
+        <div class="card beach">
+            <img src="images/sharm.jpg">
+            <h2>Sharm El Sheikh</h2>
+            <p>Beautiful beaches in the Red Sea.</p>
+            <a href="sharm.html"><button>Read More</button></a>
+            </div>
+
+            <div class="card city">
+                <img src="images/cairo.jpg">
+                <h2>Cairo</h2>
+                <p>The capital of Egypt, full of history and culture.</p>
+                <a href="cairo.html"><button>Read More</button></a>
+                </div>
+
+                <div class="card beach">
+                    <img src="images/hurghada.jpg">
+                    <h2>Hurghada</h2>
+                    <p>Famous for beaches and diving in the Red Sea.</p>
+                    <a href="hurghada.html"><button>Read More</button></a>
+                    </div>
+
+                    <div class="card historical">
+                        <img src="images/aswan.jpg">
+                        <h2>Aswan</h2>
+                        <p>Known for the Nile River and ancient temples.</p>
+                        <a href="aswan.html"><button>Read More</button></a>
+                        </div>
+
+                        <div class="card nature">
+                            <img src="images/siwa.jpg">
+                            <h2>Siwa Oasis</h2>
+                            <p>A beautiful desert oasis with unique الطبيعة.</p>
+                            <a href="siwa.html"><button>Read More</button></a>
+                            </div>
+
+                            <div class="card beach">
+                                <img src="images/dahab.jpg">
+                                <h2>Dahab</h2>
+                                <p>A peaceful town famous for diving and الطبيعة.</p>
+                                <a href="dahab.html"><button>Read More</button></a>
+                                </div>
+                                
+                            </div>
+    
+
+            <script>
+                function searchPlaces(){
+                let input = document.getElementById("search").value.toLowerCase();
+                let cards = document.getElementsByClassName("card");
+                
+                for(let i = 0; i < cards.length; i++){
+                let title = cards[i].getElementsByTagName("h2")[0];
+                
+                if(title.innerHTML.toLowerCase().includes(input)){
+                cards[i].style.display = "block";
+                } else {
+                cards[i].style.display = "none";
+                }
+                }
+                }
+                </script>
+
+<script>
+    function filterPlaces(category){
+    let cards = document.getElementsByClassName("card");
+    
+    for(let i = 0; i < cards.length; i++){
+    if(category === "all"){
+    cards[i].style.display = "block";
+    }
+    else if(cards[i].classList.contains(category)){
+    cards[i].style.display = "block";
+    }
+    else{
+    cards[i].style.display = "none";
+    }
+    }
+    }
+    </script>
+    <footer>
+        <p>Egypt Tourism Guide © 2026</p>
+        <p>Discover the beauty of Egypt</p>
+      </footer>
+</body>
+</html>
